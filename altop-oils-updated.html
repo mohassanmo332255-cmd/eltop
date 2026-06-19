@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>التوب — زيوت وشحوم السيارات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0c96b;
+      --dark: #0a0a0a;
+      --dark2: #141414;
+      --dark3: #1e1e1e;
+      --red: #e63c2f;
+      --green: #2ecc71;
+      --blue: #3498db;
+      --orange: #e67e22;
+      --text: #f0ede6;
+      --muted: #888;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+
+    /* HEADER */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,10,0.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 70px;
+    }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-icon {
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+    .logo-text {
+      font-family: 'Tajawal', sans-serif; font-size: 26px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      letter-spacing: 1px;
+    }
+    .logo-sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+      margin-right: 28px; transition: color 0.3s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      position: relative; overflow: hidden; padding: 100px 20px 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 20%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+    }
+    .hero-gear { position: absolute; opacity: 0.04; font-size: 400px; top: -60px; left: -80px; animation: spin 40s linear infinite; user-select: none; }
+    .hero-gear2 { position: absolute; opacity: 0.03; font-size: 250px; bottom: -40px; right: -40px; animation: spin 28s linear infinite reverse; user-select: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-badge {
+      display: inline-block; background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+      font-size: 12px; letter-spacing: 3px; padding: 6px 18px;
+      border-radius: 30px; margin-bottom: 30px; animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Tajawal', sans-serif; font-size: clamp(46px, 8vw, 88px);
+      font-weight: 900; line-height: 1.05; animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-desc {
+      font-size: 17px; color: var(--muted); max-width: 580px; margin: 22px auto 40px;
+      line-height: 1.9; animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-stats { display: flex; gap: 50px; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s 0.35s ease both; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Tajawal', sans-serif; font-size: 38px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* CONTACT STRIP */
+    .contact-strip {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.06));
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      padding: 18px 32px;
+      margin: 30px auto 0;
+      display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s 0.5s ease both;
+      max-width: 600px;
+    }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: #000;
+      font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 900;
+      padding: 12px 24px; border-radius: 12px;
+      text-decoration: none; transition: all 0.3s; border: none; cursor: pointer;
+    }
+    .contact-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+    .contact-btn.whatsapp { background: #25D366; color: #fff; }
+    .contact-btn.whatsapp:hover { background: #1ebe5d; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+    .divider { width: 100%; max-width: 1100px; margin: 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.3; }
+
+    section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+    .section-label { color: var(--gold); font-size: 12px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-family: 'Tajawal', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 900; margin-bottom: 50px; }
+
+    /* BRANDS GRID */
+    .brands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+    .brand-card {
+      background: var(--dark2); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; overflow: hidden;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .brand-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.35); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .brand-header {
+      padding: 26px 28px 20px; display: flex; align-items: center; gap: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .brand-logo-box { width: 62px; height: 62px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+    .mobil   .brand-logo-box { background: linear-gradient(135deg,#c0392b,#e74c3c); }
+    .petrol  .brand-logo-box { background: linear-gradient(135deg,#1a6b2c,#27ae60); }
+    .taawon  .brand-logo-box { background: linear-gradient(135deg,#1a4b8c,#2980b9); }
+    .castrol .brand-logo-box { background: linear-gradient(135deg,#1a6b1a,#2ecc71); }
+    .shell   .brand-logo-box { background: linear-gradient(135deg,#b8860b,#f0c96b); }
+    .total   .brand-logo-box { background: linear-gradient(135deg,#cc3300,#ff6633); }
+    .grease-card .brand-logo-box { background: linear-gradient(135deg,#5a3e00,#c9a84c); }
+
+    .brand-name { font-family: 'Tajawal', sans-serif; font-size: 22px; font-weight: 900; }
+    .brand-name-en { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 1px; }
+
+    .products-list { padding: 8px 0; }
+    .product-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.25s; gap: 10px;
+    }
+    .product-row:last-child { border-bottom: none; }
+    .product-row:hover { background: rgba(201,168,76,0.04); }
+    .product-name { font-size: 14px; font-weight: 600; }
+    .product-spec { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .price-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .price-buy { font-size: 12px; color: var(--muted); }
+    .price-sell { font-family: 'Tajawal', sans-serif; font-size: 16px; font-weight: 900; color: var(--text); }
+    .profit-badge {
+      background: rgba(46,204,113,0.15); border: 1px solid rgba(46,204,113,0.3);
+      color: var(--green); font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+    }
+
+    /* GREASE SECTION */
+    .grease-section { padding: 0 20px 80px; max-width: 1200px; margin: 0 auto; }
+    .grease-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+    .grease-card {
+      background: var(--dark2); border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 20px; overflow: hidden;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .grease-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .grease-badge {
+      display: inline-block; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold); font-size: 10px; letter-spacing: 2px;
+      padding: 3px 10px; border-radius: 20px; margin-top: 4px;
+    }
+
+    /* SUMMARY TABLE */
+    .summary-section {
+      background: var(--dark2); border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 20px; padding: 40px; margin-top: 60px;
+    }
+    .summary-title { font-family: 'Tajawal', sans-serif; font-size: 24px; font-weight: 900; color: var(--gold); margin-bottom: 30px; }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { border-bottom: 2px solid rgba(201,168,76,0.25); }
+    th { font-size: 12px; letter-spacing: 2px; color: var(--gold); padding: 12px 16px; text-align: right; font-weight: 700; }
+    tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.2s; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    td { padding: 13px 16px; font-size: 13px; color: var(--text); text-align: right; }
+    td.profit { color: var(--green); font-weight: 700; font-family: 'Tajawal', sans-serif; }
+    .tag-mobil  { color: #e74c3c; font-weight: 700; }
+    .tag-petrol { color: #27ae60; font-weight: 700; }
+    .tag-taawon { color: #2980b9; font-weight: 700; }
+    .tag-castrol{ color: #2ecc71; font-weight: 700; }
+    .tag-shell  { color: #f0c96b; font-weight: 700; }
+    .tag-total  { color: #e67e22; font-weight: 700; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 50px 40px; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Tajawal', sans-serif; font-size: 32px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 14px;
+    }
+    .footer-contact { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+    .footer-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--gold); text-decoration: none; font-size: 15px; font-weight: 700;
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+      padding: 10px 20px; border-radius: 10px; transition: all 0.3s;
+    }
+    .footer-link:hover { background: rgba(201,168,76,0.2); transform: translateY(-2px); }
+    .footer-link.wa { color: #25D366; background: rgba(37,211,102,0.1); border-color: rgba(37,211,102,0.3); }
+    .footer-copy { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+    /* SCROLL FADE */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 700px) {
+      header { padding: 0 18px; }
+      nav { display: none; }
+      .summary-section { padding: 20px; }
+      th, td { padding: 10px 8px; font-size: 11px; }
+      .contact-strip { padding: 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚙️</div>
+    <div>
+      <div class="logo-text">التوب</div>
+      <div class="logo-sub">AL-TOP OIL</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#brands">الزيوت</a>
+    <a href="#grease">الشحوم</a>
+    <a href="#summary">المقارنة</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-gear">⚙</div>
+  <div class="hero-gear2">⚙</div>
+
+  <div class="hero-badge">🛢️ زيوت وشحوم سيارات احترافية</div>
+  <h1>شركة <span>التوب</span><br/>لزيوت وشحوم السيارات</h1>
+  <p class="hero-desc">
+    نوفر أفضل أنواع الزيوت والشحوم من أشهر الماركات العالمية والمحلية —
+    موبيل، كاسترول، شل، توتال، مصر للبترول، التعاون —
+    بأسعار تنافسية وجودة مضمونة ١٠٠٪.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">٦</div><div class="stat-label">ماركات موثوقة</div></div>
+    <div class="stat"><div class="stat-num">+٥٠</div><div class="stat-label">صنف متاح</div></div>
+    <div class="stat"><div class="stat-num">١٠٠٪</div><div class="stat-label">أصلي مضمون</div></div>
+    <div class="stat"><div class="stat-num">🚚</div><div class="stat-label">توصيل للباب</div></div>
+  </div>
+
+  <div class="contact-strip">
+    <a href="tel:01026156460" class="contact-btn">📞 اتصل بنا — 01026156460</a>
+    <a href="https://wa.me/201026156460" target="_blank" class="contact-btn whatsapp">💬 واتساب</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BRANDS / OILS -->
+<section id="brands">
+  <p class="section-label">الزيوت المتاحة</p>
+  <h2 class="section-title">اختر الماركة المناسبة لك</h2>
+
+  <div class="brands-grid">
+
+    <!-- MOBIL -->
+    <div class="brand-card mobil fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box">🔴</div>
+        <div>
+          <div class="brand-name">موبيل</div>
+          <div class="brand-name-en">MOBIL 1 — ExxonMobil</div>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">موبيل 1 — 0W-20</div><div class="product-spec">زيت اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 370 ج</span><span class="price-sell">بيع: 440 ج</span><span class="profit-badge">ربح 70 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل 1 — 5W-30</div><div class="product-spec">زيت اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 320 ج</span><span class="price-sell">بيع: 380 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل 1 — 5W-40</div><div class="product-spec">زيت اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 335 ج</span><span class="price-sell">بيع: 400 ج</span><span class="profit-badge">ربح 65 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل 1 — 10W-40</div><div class="product-spec">زيت اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 300 ج</span><span class="price-sell">بيع: 360 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل سوبر — 15W-40</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 210 ج</span><span class="price-sell">بيع: 260 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل دلتا — 20W-50</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 180 ج</span><span class="price-sell">بيع: 230 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل ديزل — 15W-40</div><div class="product-spec">ديزل ثقيل • 5 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 250 ج</span><span class="price-sell">بيع: 310 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل دلتا — 10W-30</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 240 ج</span><span class="price-sell">بيع: 295 ج</span><span class="profit-badge">ربح 55 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- CASTROL -->
+    <div class="brand-card castrol fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box">🟢</div>
+        <div>
+          <div class="brand-name">كاسترول</div>
+          <div class="brand-name-en">CASTROL — BP</div>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">كاسترول EDGE — 0W-40</div><div class="product-spec">زيت اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 380 ج</span><span class="price-sell">بيع: 455 ج</span><span class="profit-badge">ربح 75 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول EDGE — 5W-30</div><div class="product-spec">زيت اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 340 ج</span><span class="price-sell">بيع: 405 ج</span><span class="profit-badge">ربح 65 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول GTX — 10W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 270 ج</span><span class="price-sell">بيع: 330 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول GTX — 15W-40</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 220 ج</span><span class="price-sell">بيع: 270 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول GTX — 20W-50</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 195 ج</span><span class="price-sell">بيع: 245 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول ديزل — 15W-40</div><div class="product-spec">ديزل ثقيل • 5 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 265 ج</span><span class="price-sell">بيع: 325 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول Magnatec — 5W-40</div><div class="product-spec">اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 355 ج</span><span class="price-sell">بيع: 425 ج</span><span class="profit-badge">ربح 70 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- SHELL -->
+    <div class="brand-card shell fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box">🟡</div>
+        <div>
+          <div class="brand-name">شل</div>
+          <div class="brand-name-en">SHELL HELIX</div>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">شل Helix Ultra — 5W-30</div><div class="product-spec">اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 350 ج</span><span class="price-sell">بيع: 420 ج</span><span class="profit-badge">ربح 70 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Helix Ultra — 5W-40</div><div class="product-spec">اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 360 ج</span><span class="price-sell">بيع: 430 ج</span><span class="profit-badge">ربح 70 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Helix HX7 — 10W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 285 ج</span><span class="price-sell">بيع: 345 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Helix HX5 — 15W-40</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 225 ج</span><span class="price-sell">بيع: 278 ج</span><span class="profit-badge">ربح 53 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Helix HX3 — 20W-50</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 198 ج</span><span class="price-sell">بيع: 248 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Rimula — 15W-40</div><div class="product-spec">ديزل ثقيل • 5 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 270 ج</span><span class="price-sell">بيع: 330 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="brand-card total fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box">🟠</div>
+        <div>
+          <div class="brand-name">توتال</div>
+          <div class="brand-name-en">TOTAL ENERGIES</div>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">توتال Quartz — 5W-30</div><div class="product-spec">اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 330 ج</span><span class="price-sell">بيع: 395 ج</span><span class="profit-badge">ربح 65 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">توتال Quartz — 5W-40</div><div class="product-spec">اصطناعي كامل • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 345 ج</span><span class="price-sell">بيع: 415 ج</span><span class="profit-badge">ربح 70 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">توتال Quartz — 10W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 260 ج</span><span class="price-sell">بيع: 318 ج</span><span class="profit-badge">ربح 58 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">توتال Rubia — 15W-40</div><div class="product-spec">ديزل ثقيل • 5 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 255 ج</span><span class="price-sell">بيع: 315 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">توتال Classic — 20W-50</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 190 ج</span><span class="price-sell">بيع: 238 ج</span><span class="profit-badge">ربح 48 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">توتال Classic — 15W-40</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 215 ج</span><span class="price-sell">بيع: 265 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- EGYPT PETROLEUM -->
+    <div class="brand-card petrol fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box">🟢</div>
+        <div>
+          <div class="brand-name">مصر للبترول</div>
+          <div class="brand-name-en">EGYPT PETROLEUM</div>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">مصر 5W-30</div><div class="product-spec">زيت اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 200 ج</span><span class="price-sell">بيع: 250 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر 5W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 210 ج</span><span class="price-sell">بيع: 262 ج</span><span class="profit-badge">ربح 52 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر 10W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 180 ج</span><span class="price-sell">بيع: 225 ج</span><span class="profit-badge">ربح 45 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر 15W-40</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 155 ج</span><span class="price-sell">بيع: 195 ج</span><span class="profit-badge">ربح 40 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر 20W-50</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 140 ج</span><span class="price-sell">بيع: 178 ج</span><span class="profit-badge">ربح 38 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر ديزل — 15W-40</div><div class="product-spec">ديزل ثقيل • 5 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 170 ج</span><span class="price-sell">بيع: 215 ج</span><span class="profit-badge">ربح 45 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر توربو — 10W-30</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 168 ج</span><span class="price-sell">بيع: 210 ج</span><span class="profit-badge">ربح 42 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- AL-TAAWON -->
+    <div class="brand-card taawon fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box">🔵</div>
+        <div>
+          <div class="brand-name">التعاون</div>
+          <div class="brand-name-en">AL-TAAWON OIL</div>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">التعاون 5W-30</div><div class="product-spec">زيت اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 190 ج</span><span class="price-sell">بيع: 240 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">التعاون 5W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 200 ج</span><span class="price-sell">بيع: 250 ج</span><span class="profit-badge">ربح 50 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">التعاون 10W-40</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 170 ج</span><span class="price-sell">بيع: 215 ج</span><span class="profit-badge">ربح 45 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">التعاون 15W-40</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 148 ج</span><span class="price-sell">بيع: 188 ج</span><span class="profit-badge">ربح 40 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">التعاون 20W-50</div><div class="product-spec">زيت معدني • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 132 ج</span><span class="price-sell">بيع: 168 ج</span><span class="profit-badge">ربح 36 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">التعاون ديزل — 15W-40</div><div class="product-spec">ديزل ثقيل • 5 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 160 ج</span><span class="price-sell">بيع: 200 ج</span><span class="profit-badge">ربح 40 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">التعاون توربو — 10W-30</div><div class="product-spec">نصف اصطناعي • 4 لتر</div></div><div class="price-col"><span class="price-buy">شراء: 155 ج</span><span class="price-sell">بيع: 196 ج</span><span class="profit-badge">ربح 41 ج</span></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary-section fade-in" id="summary">
+    <div class="summary-title">📊 جدول مقارنة الأرباح — الزيوت</div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>الصنف</th><th>الماركة</th><th>سعر الشراء</th><th>سعر البيع</th><th>هامش الربح</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>5W-30 اصطناعي</td><td class="tag-mobil">موبيل</td><td>320 ج</td><td>380 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>5W-30 اصطناعي</td><td class="tag-castrol">كاسترول</td><td>340 ج</td><td>405 ج</td><td class="profit">+65 ج</td></tr>
+          <tr><td>5W-30 اصطناعي</td><td class="tag-shell">شل</td><td>350 ج</td><td>420 ج</td><td class="profit">+70 ج</td></tr>
+          <tr><td>5W-30 اصطناعي</td><td class="tag-total">توتال</td><td>330 ج</td><td>395 ج</td><td class="profit">+65 ج</td></tr>
+          <tr><td>5W-30 اصطناعي</td><td class="tag-petrol">مصر للبترول</td><td>200 ج</td><td>250 ج</td><td class="profit">+50 ج</td></tr>
+          <tr><td>5W-30 اصطناعي</td><td class="tag-taawon">التعاون</td><td>190 ج</td><td>240 ج</td><td class="profit">+50 ج</td></tr>
+          <tr><td>10W-40 نصف اصطناعي</td><td class="tag-mobil">موبيل</td><td>300 ج</td><td>360 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>10W-40 نصف اصطناعي</td><td class="tag-castrol">كاسترول</td><td>270 ج</td><td>330 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>10W-40 نصف اصطناعي</td><td class="tag-shell">شل</td><td>285 ج</td><td>345 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>10W-40 نصف اصطناعي</td><td class="tag-petrol">مصر للبترول</td><td>180 ج</td><td>225 ج</td><td class="profit">+45 ج</td></tr>
+          <tr><td>10W-40 نصف اصطناعي</td><td class="tag-taawon">التعاون</td><td>170 ج</td><td>215 ج</td><td class="profit">+45 ج</td></tr>
+          <tr><td>15W-40 معدني</td><td class="tag-mobil">موبيل</td><td>210 ج</td><td>260 ج</td><td class="profit">+50 ج</td></tr>
+          <tr><td>15W-40 معدني</td><td class="tag-castrol">كاسترول</td><td>220 ج</td><td>270 ج</td><td class="profit">+50 ج</td></tr>
+          <tr><td>15W-40 معدني</td><td class="tag-petrol">مصر للبترول</td><td>155 ج</td><td>195 ج</td><td class="profit">+40 ج</td></tr>
+          <tr><td>15W-40 معدني</td><td class="tag-taawon">التعاون</td><td>148 ج</td><td>188 ج</td><td class="profit">+40 ج</td></tr>
+          <tr><td>20W-50 معدني</td><td class="tag-mobil">موبيل دلتا</td><td>180 ج</td><td>230 ج</td><td class="profit">+50 ج</td></tr>
+          <tr><td>20W-50 معدني</td><td class="tag-petrol">مصر للبترول</td><td>140 ج</td><td>178 ج</td><td class="profit">+38 ج</td></tr>
+          <tr><td>20W-50 معدني</td><td class="tag-taawon">التعاون</td><td>132 ج</td><td>168 ج</td><td class="profit">+36 ج</td></tr>
+          <tr><td>ديزل 15W-40</td><td class="tag-mobil">موبيل</td><td>250 ج</td><td>310 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>ديزل 15W-40</td><td class="tag-castrol">كاسترول</td><td>265 ج</td><td>325 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>ديزل 15W-40</td><td class="tag-shell">شل Rimula</td><td>270 ج</td><td>330 ج</td><td class="profit">+60 ج</td></tr>
+          <tr><td>ديزل 15W-40</td><td class="tag-petrol">مصر للبترول</td><td>170 ج</td><td>215 ج</td><td class="profit">+45 ج</td></tr>
+          <tr><td>ديزل 15W-40</td><td class="tag-taawon">التعاون</td><td>160 ج</td><td>200 ج</td><td class="profit">+40 ج</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GREASE SECTION -->
+<div class="grease-section" id="grease">
+  <section style="padding:80px 0 30px; max-width:100%;">
+    <p class="section-label">الشحوم المتاحة</p>
+    <h2 class="section-title">قسم الشحوم الاحترافية 🟤</h2>
+  </section>
+
+  <div class="grease-grid">
+
+    <!-- شحوم موبيل -->
+    <div class="grease-card fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box" style="background:linear-gradient(135deg,#c0392b,#e74c3c);">🔴</div>
+        <div>
+          <div class="brand-name">شحوم موبيل</div>
+          <div class="brand-name-en">MOBILGREASE — ExxonMobil</div>
+          <span class="grease-badge">GREASE</span>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">موبيل جريس XHP 222</div><div class="product-spec">شحم متعدد الأغراض • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 85 ج</span><span class="price-sell">بيع: 110 ج</span><span class="profit-badge">ربح 25 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل جريس XHP 222</div><div class="product-spec">شحم متعدد الأغراض • 5 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 380 ج</span><span class="price-sell">بيع: 465 ج</span><span class="profit-badge">ربح 85 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل جريس Special</div><div class="product-spec">شحم لفصاصات العجلات • 500 جم</div></div><div class="price-col"><span class="price-buy">شراء: 55 ج</span><span class="price-sell">بيع: 72 ج</span><span class="profit-badge">ربح 17 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">موبيل جريس HP 22</div><div class="product-spec">ضغط عالي للمعدات الثقيلة • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 95 ج</span><span class="price-sell">بيع: 125 ج</span><span class="profit-badge">ربح 30 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- شحوم كاسترول -->
+    <div class="grease-card fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box" style="background:linear-gradient(135deg,#1a6b1a,#2ecc71);">🟢</div>
+        <div>
+          <div class="brand-name">شحوم كاسترول</div>
+          <div class="brand-name-en">CASTROL GREASE — BP</div>
+          <span class="grease-badge">GREASE</span>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">كاسترول LMX</div><div class="product-spec">شحم ليثيوم متعدد الأغراض • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 90 ج</span><span class="price-sell">بيع: 118 ج</span><span class="profit-badge">ربح 28 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول LMX</div><div class="product-spec">شحم ليثيوم متعدد الأغراض • 5 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 400 ج</span><span class="price-sell">بيع: 490 ج</span><span class="profit-badge">ربح 90 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول Moly Grease</div><div class="product-spec">شحم موليبدينوم للقطع الثقيلة • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 105 ج</span><span class="price-sell">بيع: 138 ج</span><span class="profit-badge">ربح 33 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">كاسترول Spheerol</div><div class="product-spec">شحم فصاصات وتراكات • 500 جم</div></div><div class="price-col"><span class="price-buy">شراء: 60 ج</span><span class="price-sell">بيع: 80 ج</span><span class="profit-badge">ربح 20 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- شحوم شل -->
+    <div class="grease-card fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box" style="background:linear-gradient(135deg,#b8860b,#f0c96b);">🟡</div>
+        <div>
+          <div class="brand-name">شحوم شل</div>
+          <div class="brand-name-en">SHELL GREASE</div>
+          <span class="grease-badge">GREASE</span>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">شل Alvania Grease S2</div><div class="product-spec">شحم ليثيوم متعدد الأغراض • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 88 ج</span><span class="price-sell">بيع: 115 ج</span><span class="profit-badge">ربح 27 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Alvania Grease S2</div><div class="product-spec">شحم ليثيوم متعدد الأغراض • 5 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 390 ج</span><span class="price-sell">بيع: 478 ج</span><span class="profit-badge">ربح 88 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Gadus S3 V220C</div><div class="product-spec">شحم لقطع التوصيل والمحاور • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 110 ج</span><span class="price-sell">بيع: 145 ج</span><span class="profit-badge">ربح 35 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">شل Retinax HDX2</div><div class="product-spec">شحم ضغط عالي للمعدات الثقيلة • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 100 ج</span><span class="price-sell">بيع: 132 ج</span><span class="profit-badge">ربح 32 ج</span></div></div>
+      </div>
+    </div>
+
+    <!-- شحوم مصر للبترول -->
+    <div class="grease-card fade-in">
+      <div class="brand-header">
+        <div class="brand-logo-box" style="background:linear-gradient(135deg,#1a6b2c,#27ae60);">🟢</div>
+        <div>
+          <div class="brand-name">شحوم مصر للبترول</div>
+          <div class="brand-name-en">EGYPT PETROLEUM GREASE</div>
+          <span class="grease-badge">GREASE</span>
+        </div>
+      </div>
+      <div class="products-list">
+        <div class="product-row"><div><div class="product-name">مصر شحم أصفر</div><div class="product-spec">شحم عام للسيارات • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 55 ج</span><span class="price-sell">بيع: 72 ج</span><span class="profit-badge">ربح 17 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر شحم أصفر</div><div class="product-spec">شحم عام للسيارات • 5 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 240 ج</span><span class="price-sell">بيع: 300 ج</span><span class="profit-badge">ربح 60 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر شحم ليثيوم</div><div class="product-spec">شحم ليثيوم متعدد الأغراض • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 68 ج</span><span class="price-sell">بيع: 88 ج</span><span class="profit-badge">ربح 20 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر شحم مولي</div><div class="product-spec">شحم موليبدينوم • 1 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 78 ج</span><span class="price-sell">بيع: 100 ج</span><span class="profit-badge">ربح 22 ج</span></div></div>
+        <div class="product-row"><div><div class="product-name">مصر شحم كالسيوم</div><div class="product-spec">شحم مائي للمعدات • 5 كجم</div></div><div class="price-col"><span class="price-buy">شراء: 200 ج</span><span class="price-sell">بيع: 255 ج</span><span class="profit-badge">ربح 55 ج</span></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-logo">التوب</div>
+  <p style="color:var(--muted); font-size:14px; margin-bottom:20px;">شركة التوب لزيوت وشحوم السيارات — توصيل لجميع المحافظات</p>
+  <div class="footer-contact">
+    <a href="tel:01026156460" class="footer-link">📞 01026156460</a>
+    <a href="https://wa.me/201026156460" target="_blank" class="footer-link wa">💬 واتساب — 01026156460</a>
+  </div>
+  <p class="footer-copy">جميع الحقوق محفوظة © 2025 — التوب لزيوت السيارات</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
